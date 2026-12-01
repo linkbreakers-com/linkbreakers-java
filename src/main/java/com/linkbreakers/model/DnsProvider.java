@@ -75,7 +75,9 @@ public enum DnsProvider {
   
   DNS_PROVIDER_DYNADOT("DNS_PROVIDER_DYNADOT"),
   
-  DNS_PROVIDER_NAMESILO("DNS_PROVIDER_NAMESILO");
+  DNS_PROVIDER_NAMESILO("DNS_PROVIDER_NAMESILO"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -98,7 +100,7 @@ public enum DnsProvider {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<DnsProvider> {

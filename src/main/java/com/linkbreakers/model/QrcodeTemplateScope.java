@@ -33,7 +33,9 @@ public enum QrcodeTemplateScope {
   
   QRCODE_TEMPLATE_SCOPE_WORKSPACE("QRCODE_TEMPLATE_SCOPE_WORKSPACE"),
   
-  QRCODE_TEMPLATE_SCOPE_AVAILABLE("QRCODE_TEMPLATE_SCOPE_AVAILABLE");
+  QRCODE_TEMPLATE_SCOPE_AVAILABLE("QRCODE_TEMPLATE_SCOPE_AVAILABLE"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -56,7 +58,7 @@ public enum QrcodeTemplateScope {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<QrcodeTemplateScope> {

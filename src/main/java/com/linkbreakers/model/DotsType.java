@@ -49,7 +49,9 @@ public enum DotsType {
   
   DOTS_TYPE_HEXAGON("DOTS_TYPE_HEXAGON"),
   
-  DOTS_TYPE_OCTAGON("DOTS_TYPE_OCTAGON");
+  DOTS_TYPE_OCTAGON("DOTS_TYPE_OCTAGON"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -72,7 +74,7 @@ public enum DotsType {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<DotsType> {

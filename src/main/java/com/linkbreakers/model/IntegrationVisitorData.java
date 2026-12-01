@@ -35,7 +35,9 @@ public enum IntegrationVisitorData {
   
   INTEGRATION_VISITOR_DATA_ALL("INTEGRATION_VISITOR_DATA_ALL"),
   
-  INTEGRATION_VISITOR_DATA_SELECTED("INTEGRATION_VISITOR_DATA_SELECTED");
+  INTEGRATION_VISITOR_DATA_SELECTED("INTEGRATION_VISITOR_DATA_SELECTED"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -58,7 +60,7 @@ public enum IntegrationVisitorData {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<IntegrationVisitorData> {

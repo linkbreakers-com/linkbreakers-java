@@ -91,7 +91,9 @@ public enum ApiScope {
   
   API_SCOPE_AGENTS_READ("API_SCOPE_AGENTS_READ"),
   
-  API_SCOPE_AGENTS_WRITE("API_SCOPE_AGENTS_WRITE");
+  API_SCOPE_AGENTS_WRITE("API_SCOPE_AGENTS_WRITE"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -114,7 +116,7 @@ public enum ApiScope {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<ApiScope> {

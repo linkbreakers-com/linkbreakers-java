@@ -45,7 +45,9 @@ public enum GroupByDimension {
   
   GROUP_BY_DIMENSION_IN_APP_BROWSER("GROUP_BY_DIMENSION_IN_APP_BROWSER"),
   
-  GROUP_BY_DIMENSION_IN_APP_BROWSER_VERSION("GROUP_BY_DIMENSION_IN_APP_BROWSER_VERSION");
+  GROUP_BY_DIMENSION_IN_APP_BROWSER_VERSION("GROUP_BY_DIMENSION_IN_APP_BROWSER_VERSION"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -68,7 +70,7 @@ public enum GroupByDimension {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<GroupByDimension> {

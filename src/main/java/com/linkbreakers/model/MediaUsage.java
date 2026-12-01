@@ -39,7 +39,9 @@ public enum MediaUsage {
   
   USAGE_FOOTER_LOGO("USAGE_FOOTER_LOGO"),
   
-  USAGE_OPEN_MEDIA("USAGE_OPEN_MEDIA");
+  USAGE_OPEN_MEDIA("USAGE_OPEN_MEDIA"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -62,7 +64,7 @@ public enum MediaUsage {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<MediaUsage> {

@@ -33,7 +33,9 @@ public enum Shape {
   
   SHAPE_SQUARE("SHAPE_SQUARE"),
   
-  SHAPE_CIRCLE("SHAPE_CIRCLE");
+  SHAPE_CIRCLE("SHAPE_CIRCLE"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -56,7 +58,7 @@ public enum Shape {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<Shape> {

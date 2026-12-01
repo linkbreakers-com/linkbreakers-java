@@ -33,7 +33,9 @@ public enum ApiScopeAccess {
   
   API_SCOPE_ACCESS_READ("API_SCOPE_ACCESS_READ"),
   
-  API_SCOPE_ACCESS_WRITE("API_SCOPE_ACCESS_WRITE");
+  API_SCOPE_ACCESS_WRITE("API_SCOPE_ACCESS_WRITE"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -56,7 +58,7 @@ public enum ApiScopeAccess {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<ApiScopeAccess> {

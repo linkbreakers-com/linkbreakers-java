@@ -33,7 +33,9 @@ public enum DashboardScope {
   
   DASHBOARD_SCOPE_WORKSPACE("DASHBOARD_SCOPE_WORKSPACE"),
   
-  DASHBOARD_SCOPE_LINK("DASHBOARD_SCOPE_LINK");
+  DASHBOARD_SCOPE_LINK("DASHBOARD_SCOPE_LINK"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -56,7 +58,7 @@ public enum DashboardScope {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<DashboardScope> {

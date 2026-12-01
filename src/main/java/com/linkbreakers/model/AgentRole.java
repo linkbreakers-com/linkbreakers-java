@@ -41,7 +41,9 @@ public enum AgentRole {
   
   AGENT_ROLE_SUPPORT_FAQ("AGENT_ROLE_SUPPORT_FAQ"),
   
-  AGENT_ROLE_CUSTOM("AGENT_ROLE_CUSTOM");
+  AGENT_ROLE_CUSTOM("AGENT_ROLE_CUSTOM"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -64,7 +66,7 @@ public enum AgentRole {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<AgentRole> {

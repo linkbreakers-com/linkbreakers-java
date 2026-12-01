@@ -37,7 +37,9 @@ public enum PageThemeCanvasTexture {
   
   PAGE_THEME_CANVAS_TEXTURE_GRAIN("PAGE_THEME_CANVAS_TEXTURE_GRAIN"),
   
-  PAGE_THEME_CANVAS_TEXTURE_STARFIELD("PAGE_THEME_CANVAS_TEXTURE_STARFIELD");
+  PAGE_THEME_CANVAS_TEXTURE_STARFIELD("PAGE_THEME_CANVAS_TEXTURE_STARFIELD"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -60,7 +62,7 @@ public enum PageThemeCanvasTexture {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<PageThemeCanvasTexture> {

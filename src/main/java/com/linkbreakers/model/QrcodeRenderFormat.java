@@ -37,7 +37,9 @@ public enum QrcodeRenderFormat {
   
   QRCODE_RENDER_FORMAT_JPEG("QRCODE_RENDER_FORMAT_JPEG"),
   
-  QRCODE_RENDER_FORMAT_WEBP("QRCODE_RENDER_FORMAT_WEBP");
+  QRCODE_RENDER_FORMAT_WEBP("QRCODE_RENDER_FORMAT_WEBP"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -60,7 +62,7 @@ public enum QrcodeRenderFormat {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<QrcodeRenderFormat> {

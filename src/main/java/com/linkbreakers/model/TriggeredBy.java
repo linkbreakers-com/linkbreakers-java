@@ -31,7 +31,9 @@ public enum TriggeredBy {
   
   TRIGGERED_BY_UNSPECIFIED("TRIGGERED_BY_UNSPECIFIED"),
   
-  TRIGGERED_BY_VISITOR("TRIGGERED_BY_VISITOR");
+  TRIGGERED_BY_VISITOR("TRIGGERED_BY_VISITOR"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -54,7 +56,7 @@ public enum TriggeredBy {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<TriggeredBy> {

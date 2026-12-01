@@ -43,7 +43,9 @@ public enum FormReadiness {
   
   FORM_READINESS_NEEDS_ACCESS("FORM_READINESS_NEEDS_ACCESS"),
   
-  FORM_READINESS_OTHER_LINK_CHOSEN("FORM_READINESS_OTHER_LINK_CHOSEN");
+  FORM_READINESS_OTHER_LINK_CHOSEN("FORM_READINESS_OTHER_LINK_CHOSEN"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -66,7 +68,7 @@ public enum FormReadiness {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<FormReadiness> {

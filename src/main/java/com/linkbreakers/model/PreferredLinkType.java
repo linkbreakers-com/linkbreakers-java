@@ -37,7 +37,9 @@ public enum PreferredLinkType {
   
   PREFERRED_LINK_TYPE_MIX("PREFERRED_LINK_TYPE_MIX"),
   
-  PREFERRED_LINK_TYPE_OPEN_MEDIA("PREFERRED_LINK_TYPE_OPEN_MEDIA");
+  PREFERRED_LINK_TYPE_OPEN_MEDIA("PREFERRED_LINK_TYPE_OPEN_MEDIA"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -60,7 +62,7 @@ public enum PreferredLinkType {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<PreferredLinkType> {

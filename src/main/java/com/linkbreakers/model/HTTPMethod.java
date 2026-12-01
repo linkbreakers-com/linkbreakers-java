@@ -43,7 +43,9 @@ public enum HTTPMethod {
   
   HTTP_METHOD_OPTIONS("HTTP_METHOD_OPTIONS"),
   
-  HTTP_METHOD_HEAD("HTTP_METHOD_HEAD");
+  HTTP_METHOD_HEAD("HTTP_METHOD_HEAD"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -66,7 +68,7 @@ public enum HTTPMethod {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<HTTPMethod> {

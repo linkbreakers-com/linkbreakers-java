@@ -18,3 +18,7 @@ additionalProperties:
   library: okhttp-gson
   dateLibrary: java8
   hideGenerationTimestamp: true
+  # The API changes additively within /v1 (new response fields, new enum
+  # values): a released SDK keeps reading responses that carry them (B219).
+  disallowAdditionalPropertiesIfNotPresent: false
+  enumUnknownDefaultCase: true

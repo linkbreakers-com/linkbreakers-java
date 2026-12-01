@@ -39,7 +39,9 @@ public enum WorkflowStepCopyNoticeType {
   
   WORKFLOW_STEP_COPY_NOTICE_TYPE_MEDIA_COPIED("WORKFLOW_STEP_COPY_NOTICE_TYPE_MEDIA_COPIED"),
   
-  WORKFLOW_STEP_COPY_NOTICE_TYPE_REVIEW_NEEDED("WORKFLOW_STEP_COPY_NOTICE_TYPE_REVIEW_NEEDED");
+  WORKFLOW_STEP_COPY_NOTICE_TYPE_REVIEW_NEEDED("WORKFLOW_STEP_COPY_NOTICE_TYPE_REVIEW_NEEDED"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -62,7 +64,7 @@ public enum WorkflowStepCopyNoticeType {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<WorkflowStepCopyNoticeType> {

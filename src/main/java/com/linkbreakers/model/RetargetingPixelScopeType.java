@@ -33,7 +33,9 @@ public enum RetargetingPixelScopeType {
   
   RETARGETING_PIXEL_SCOPE_TYPE_ALL_LINKS("RETARGETING_PIXEL_SCOPE_TYPE_ALL_LINKS"),
   
-  RETARGETING_PIXEL_SCOPE_TYPE_SELECTED_LINKS("RETARGETING_PIXEL_SCOPE_TYPE_SELECTED_LINKS");
+  RETARGETING_PIXEL_SCOPE_TYPE_SELECTED_LINKS("RETARGETING_PIXEL_SCOPE_TYPE_SELECTED_LINKS"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -56,7 +58,7 @@ public enum RetargetingPixelScopeType {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<RetargetingPixelScopeType> {

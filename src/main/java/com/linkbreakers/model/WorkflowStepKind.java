@@ -37,7 +37,9 @@ public enum WorkflowStepKind {
   
   KIND_INTERACTION("KIND_INTERACTION"),
   
-  KIND_CONDITION("KIND_CONDITION");
+  KIND_CONDITION("KIND_CONDITION"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -60,7 +62,7 @@ public enum WorkflowStepKind {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<WorkflowStepKind> {

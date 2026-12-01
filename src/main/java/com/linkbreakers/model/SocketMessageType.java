@@ -53,7 +53,9 @@ public enum SocketMessageType {
   
   SOCKET_MESSAGE_TYPE_PONG("SOCKET_MESSAGE_TYPE_PONG"),
   
-  SOCKET_MESSAGE_TYPE_EVENT("SOCKET_MESSAGE_TYPE_EVENT");
+  SOCKET_MESSAGE_TYPE_EVENT("SOCKET_MESSAGE_TYPE_EVENT"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -76,7 +78,7 @@ public enum SocketMessageType {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<SocketMessageType> {

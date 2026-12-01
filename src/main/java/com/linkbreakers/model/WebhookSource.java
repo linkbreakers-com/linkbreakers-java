@@ -39,7 +39,9 @@ public enum WebhookSource {
   
   WEBHOOK_SOURCE_N8_N("WEBHOOK_SOURCE_N8N"),
   
-  WEBHOOK_SOURCE_INTEGRATELY("WEBHOOK_SOURCE_INTEGRATELY");
+  WEBHOOK_SOURCE_INTEGRATELY("WEBHOOK_SOURCE_INTEGRATELY"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -62,7 +64,7 @@ public enum WebhookSource {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<WebhookSource> {

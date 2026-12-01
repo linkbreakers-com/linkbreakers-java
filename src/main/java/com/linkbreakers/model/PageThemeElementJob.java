@@ -37,7 +37,9 @@ public enum PageThemeElementJob {
   
   PAGE_THEME_ELEMENT_JOB_ACTION("PAGE_THEME_ELEMENT_JOB_ACTION"),
   
-  PAGE_THEME_ELEMENT_JOB_QUIET("PAGE_THEME_ELEMENT_JOB_QUIET");
+  PAGE_THEME_ELEMENT_JOB_QUIET("PAGE_THEME_ELEMENT_JOB_QUIET"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -60,7 +62,7 @@ public enum PageThemeElementJob {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<PageThemeElementJob> {

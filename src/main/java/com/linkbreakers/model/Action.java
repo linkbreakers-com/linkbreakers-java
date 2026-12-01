@@ -33,7 +33,9 @@ public enum Action {
   
   ACTION_SCAN("ACTION_SCAN"),
   
-  ACTION_CLICK("ACTION_CLICK");
+  ACTION_CLICK("ACTION_CLICK"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -56,7 +58,7 @@ public enum Action {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<Action> {

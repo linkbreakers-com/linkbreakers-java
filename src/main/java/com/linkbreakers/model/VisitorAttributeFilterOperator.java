@@ -75,7 +75,9 @@ public enum VisitorAttributeFilterOperator {
   
   VISITOR_ATTRIBUTE_FILTER_OPERATOR_EXISTS("VISITOR_ATTRIBUTE_FILTER_OPERATOR_EXISTS"),
   
-  VISITOR_ATTRIBUTE_FILTER_OPERATOR_NOT_EXISTS("VISITOR_ATTRIBUTE_FILTER_OPERATOR_NOT_EXISTS");
+  VISITOR_ATTRIBUTE_FILTER_OPERATOR_NOT_EXISTS("VISITOR_ATTRIBUTE_FILTER_OPERATOR_NOT_EXISTS"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -98,7 +100,7 @@ public enum VisitorAttributeFilterOperator {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<VisitorAttributeFilterOperator> {

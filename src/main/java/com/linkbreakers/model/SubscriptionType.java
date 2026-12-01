@@ -41,7 +41,9 @@ public enum SubscriptionType {
   
   SUBSCRIPTION_TYPE_LIGHT_PLAN("SUBSCRIPTION_TYPE_LIGHT_PLAN"),
   
-  SUBSCRIPTION_TYPE_REVIEW_REWARD("SUBSCRIPTION_TYPE_REVIEW_REWARD");
+  SUBSCRIPTION_TYPE_REVIEW_REWARD("SUBSCRIPTION_TYPE_REVIEW_REWARD"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -64,7 +66,7 @@ public enum SubscriptionType {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<SubscriptionType> {

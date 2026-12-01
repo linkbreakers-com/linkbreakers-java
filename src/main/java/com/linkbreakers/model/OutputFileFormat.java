@@ -37,7 +37,9 @@ public enum OutputFileFormat {
   
   OUTPUT_FILE_FORMAT_JPEG("OUTPUT_FILE_FORMAT_JPEG"),
   
-  OUTPUT_FILE_FORMAT_WEBP("OUTPUT_FILE_FORMAT_WEBP");
+  OUTPUT_FILE_FORMAT_WEBP("OUTPUT_FILE_FORMAT_WEBP"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -60,7 +62,7 @@ public enum OutputFileFormat {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<OutputFileFormat> {

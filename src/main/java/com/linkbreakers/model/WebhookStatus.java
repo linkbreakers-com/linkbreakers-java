@@ -35,7 +35,9 @@ public enum WebhookStatus {
   
   WEBHOOK_STATUS_DISABLED("WEBHOOK_STATUS_DISABLED"),
   
-  WEBHOOK_STATUS_PAUSED("WEBHOOK_STATUS_PAUSED");
+  WEBHOOK_STATUS_PAUSED("WEBHOOK_STATUS_PAUSED"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -58,7 +60,7 @@ public enum WebhookStatus {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<WebhookStatus> {

@@ -35,7 +35,9 @@ public enum AgentReplyLength {
   
   AGENT_REPLY_LENGTH_MEDIUM("AGENT_REPLY_LENGTH_MEDIUM"),
   
-  AGENT_REPLY_LENGTH_DETAILED("AGENT_REPLY_LENGTH_DETAILED");
+  AGENT_REPLY_LENGTH_DETAILED("AGENT_REPLY_LENGTH_DETAILED"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -58,7 +60,7 @@ public enum AgentReplyLength {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<AgentReplyLength> {

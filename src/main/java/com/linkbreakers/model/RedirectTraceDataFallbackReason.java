@@ -31,7 +31,9 @@ public enum RedirectTraceDataFallbackReason {
   
   FALLBACK_REASON_UNSPECIFIED("FALLBACK_REASON_UNSPECIFIED"),
   
-  FALLBACK_REASON_MEDIA_MISSING("FALLBACK_REASON_MEDIA_MISSING");
+  FALLBACK_REASON_MEDIA_MISSING("FALLBACK_REASON_MEDIA_MISSING"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -54,7 +56,7 @@ public enum RedirectTraceDataFallbackReason {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<RedirectTraceDataFallbackReason> {

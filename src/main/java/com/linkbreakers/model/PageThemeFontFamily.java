@@ -43,7 +43,9 @@ public enum PageThemeFontFamily {
   
   PAGE_THEME_FONT_FAMILY_TIMES_NEW_ROMAN("PAGE_THEME_FONT_FAMILY_TIMES_NEW_ROMAN"),
   
-  PAGE_THEME_FONT_FAMILY_COURIER_NEW("PAGE_THEME_FONT_FAMILY_COURIER_NEW");
+  PAGE_THEME_FONT_FAMILY_COURIER_NEW("PAGE_THEME_FONT_FAMILY_COURIER_NEW"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -66,7 +68,7 @@ public enum PageThemeFontFamily {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<PageThemeFontFamily> {

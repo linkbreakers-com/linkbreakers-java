@@ -33,7 +33,9 @@ public enum PageThemeTextAlign {
   
   PAGE_THEME_TEXT_ALIGN_CENTER("PAGE_THEME_TEXT_ALIGN_CENTER"),
   
-  PAGE_THEME_TEXT_ALIGN_LEFT("PAGE_THEME_TEXT_ALIGN_LEFT");
+  PAGE_THEME_TEXT_ALIGN_LEFT("PAGE_THEME_TEXT_ALIGN_LEFT"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -56,7 +58,7 @@ public enum PageThemeTextAlign {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<PageThemeTextAlign> {

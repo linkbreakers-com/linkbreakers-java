@@ -33,7 +33,9 @@ public enum PageThemeVisitorExperience {
   
   PAGE_THEME_VISITOR_EXPERIENCE_CLASSIC("PAGE_THEME_VISITOR_EXPERIENCE_CLASSIC"),
   
-  PAGE_THEME_VISITOR_EXPERIENCE_FOCUSED("PAGE_THEME_VISITOR_EXPERIENCE_FOCUSED");
+  PAGE_THEME_VISITOR_EXPERIENCE_FOCUSED("PAGE_THEME_VISITOR_EXPERIENCE_FOCUSED"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -56,7 +58,7 @@ public enum PageThemeVisitorExperience {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<PageThemeVisitorExperience> {

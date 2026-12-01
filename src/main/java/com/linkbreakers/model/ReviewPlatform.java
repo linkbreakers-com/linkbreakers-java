@@ -35,7 +35,9 @@ public enum ReviewPlatform {
   
   REVIEW_PLATFORM_CAPTERRA("REVIEW_PLATFORM_CAPTERRA"),
   
-  REVIEW_PLATFORM_TRUSTPILOT("REVIEW_PLATFORM_TRUSTPILOT");
+  REVIEW_PLATFORM_TRUSTPILOT("REVIEW_PLATFORM_TRUSTPILOT"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -58,7 +60,7 @@ public enum ReviewPlatform {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<ReviewPlatform> {

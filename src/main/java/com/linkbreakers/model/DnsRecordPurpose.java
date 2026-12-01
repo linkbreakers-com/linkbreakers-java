@@ -37,7 +37,9 @@ public enum DnsRecordPurpose {
   
   DNS_RECORD_PURPOSE_OWNERSHIP("DNS_RECORD_PURPOSE_OWNERSHIP"),
   
-  DNS_RECORD_PURPOSE_CERTIFICATE_VALIDATION("DNS_RECORD_PURPOSE_CERTIFICATE_VALIDATION");
+  DNS_RECORD_PURPOSE_CERTIFICATE_VALIDATION("DNS_RECORD_PURPOSE_CERTIFICATE_VALIDATION"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -60,7 +62,7 @@ public enum DnsRecordPurpose {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<DnsRecordPurpose> {

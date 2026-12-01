@@ -69,7 +69,9 @@ public enum DeviceBrowserConditionValue {
   
   DEVICE_BROWSER_CONDITION_VALUE_GOOGLE_APP("DEVICE_BROWSER_CONDITION_VALUE_GOOGLE_APP"),
   
-  DEVICE_BROWSER_CONDITION_VALUE_OTHER_IN_APP_BROWSER("DEVICE_BROWSER_CONDITION_VALUE_OTHER_IN_APP_BROWSER");
+  DEVICE_BROWSER_CONDITION_VALUE_OTHER_IN_APP_BROWSER("DEVICE_BROWSER_CONDITION_VALUE_OTHER_IN_APP_BROWSER"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -92,7 +94,7 @@ public enum DeviceBrowserConditionValue {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<DeviceBrowserConditionValue> {

@@ -41,7 +41,9 @@ public enum DeviceBrandConditionValue {
   
   DEVICE_BRAND_CONDITION_VALUE_XIAOMI("DEVICE_BRAND_CONDITION_VALUE_XIAOMI"),
   
-  DEVICE_BRAND_CONDITION_VALUE_ONEPLUS("DEVICE_BRAND_CONDITION_VALUE_ONEPLUS");
+  DEVICE_BRAND_CONDITION_VALUE_ONEPLUS("DEVICE_BRAND_CONDITION_VALUE_ONEPLUS"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -64,7 +66,7 @@ public enum DeviceBrandConditionValue {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<DeviceBrandConditionValue> {

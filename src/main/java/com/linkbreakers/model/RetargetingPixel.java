@@ -39,7 +39,9 @@ public enum RetargetingPixel {
   
   RETARGETING_PIXEL_LINKEDIN("RETARGETING_PIXEL_LINKEDIN"),
   
-  RETARGETING_PIXEL_GTM("RETARGETING_PIXEL_GTM");
+  RETARGETING_PIXEL_GTM("RETARGETING_PIXEL_GTM"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -62,7 +64,7 @@ public enum RetargetingPixel {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<RetargetingPixel> {

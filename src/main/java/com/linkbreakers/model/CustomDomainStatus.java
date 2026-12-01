@@ -43,7 +43,9 @@ public enum CustomDomainStatus {
   
   STATUS_RENEWAL_PENDING("STATUS_RENEWAL_PENDING"),
   
-  STATUS_EXPIRED("STATUS_EXPIRED");
+  STATUS_EXPIRED("STATUS_EXPIRED"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -66,7 +68,7 @@ public enum CustomDomainStatus {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<CustomDomainStatus> {

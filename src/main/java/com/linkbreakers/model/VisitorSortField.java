@@ -37,7 +37,9 @@ public enum VisitorSortField {
   
   VISITOR_SORT_FIELD_DEVICE_COUNT("VISITOR_SORT_FIELD_DEVICE_COUNT"),
   
-  VISITOR_SORT_FIELD_QRCODE_COUNT("VISITOR_SORT_FIELD_QRCODE_COUNT");
+  VISITOR_SORT_FIELD_QRCODE_COUNT("VISITOR_SORT_FIELD_QRCODE_COUNT"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -60,7 +62,7 @@ public enum VisitorSortField {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<VisitorSortField> {

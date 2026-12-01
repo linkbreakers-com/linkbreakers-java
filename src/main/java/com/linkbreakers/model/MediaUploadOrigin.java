@@ -45,7 +45,9 @@ public enum MediaUploadOrigin {
   
   UPLOAD_ORIGIN_ASSISTANT("UPLOAD_ORIGIN_ASSISTANT"),
   
-  UPLOAD_ORIGIN_CONTACT_CARD_AVATAR("UPLOAD_ORIGIN_CONTACT_CARD_AVATAR");
+  UPLOAD_ORIGIN_CONTACT_CARD_AVATAR("UPLOAD_ORIGIN_CONTACT_CARD_AVATAR"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -68,7 +70,7 @@ public enum MediaUploadOrigin {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<MediaUploadOrigin> {

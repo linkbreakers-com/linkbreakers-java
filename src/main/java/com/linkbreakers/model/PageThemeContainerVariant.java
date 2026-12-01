@@ -33,7 +33,9 @@ public enum PageThemeContainerVariant {
   
   PAGE_THEME_CONTAINER_VARIANT_ROUNDED("PAGE_THEME_CONTAINER_VARIANT_ROUNDED"),
   
-  PAGE_THEME_CONTAINER_VARIANT_SQUARE("PAGE_THEME_CONTAINER_VARIANT_SQUARE");
+  PAGE_THEME_CONTAINER_VARIANT_SQUARE("PAGE_THEME_CONTAINER_VARIANT_SQUARE"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -56,7 +58,7 @@ public enum PageThemeContainerVariant {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<PageThemeContainerVariant> {

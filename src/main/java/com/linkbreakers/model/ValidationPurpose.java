@@ -35,7 +35,9 @@ public enum ValidationPurpose {
   
   PURPOSE_DOMAIN_VERIFICATION("PURPOSE_DOMAIN_VERIFICATION"),
   
-  PURPOSE_DCV_DELEGATION("PURPOSE_DCV_DELEGATION");
+  PURPOSE_DCV_DELEGATION("PURPOSE_DCV_DELEGATION"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -58,7 +60,7 @@ public enum ValidationPurpose {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<ValidationPurpose> {

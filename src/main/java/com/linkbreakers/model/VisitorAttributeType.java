@@ -39,7 +39,9 @@ public enum VisitorAttributeType {
   
   VISITOR_ATTRIBUTE_TYPE_DATE("VISITOR_ATTRIBUTE_TYPE_DATE"),
   
-  VISITOR_ATTRIBUTE_TYPE_ENUM("VISITOR_ATTRIBUTE_TYPE_ENUM");
+  VISITOR_ATTRIBUTE_TYPE_ENUM("VISITOR_ATTRIBUTE_TYPE_ENUM"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -62,7 +64,7 @@ public enum VisitorAttributeType {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<VisitorAttributeType> {

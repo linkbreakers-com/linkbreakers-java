@@ -39,7 +39,9 @@ public enum DeviceType {
   
   DEVICE_TYPE_DESKTOP("DEVICE_TYPE_DESKTOP"),
   
-  DEVICE_TYPE_UNKNOWN("DEVICE_TYPE_UNKNOWN");
+  DEVICE_TYPE_UNKNOWN("DEVICE_TYPE_UNKNOWN"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -62,7 +64,7 @@ public enum DeviceType {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<DeviceType> {

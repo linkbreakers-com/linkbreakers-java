@@ -39,7 +39,9 @@ public enum PlanLimitKind {
   
   PLAN_LIMIT_KIND_UNLIMITED("PLAN_LIMIT_KIND_UNLIMITED"),
   
-  PLAN_LIMIT_KIND_METERED("PLAN_LIMIT_KIND_METERED");
+  PLAN_LIMIT_KIND_METERED("PLAN_LIMIT_KIND_METERED"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -62,7 +64,7 @@ public enum PlanLimitKind {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<PlanLimitKind> {

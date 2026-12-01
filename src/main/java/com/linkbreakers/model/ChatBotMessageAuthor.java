@@ -33,7 +33,9 @@ public enum ChatBotMessageAuthor {
   
   CHAT_BOT_MESSAGE_AUTHOR_AGENT("CHAT_BOT_MESSAGE_AUTHOR_AGENT"),
   
-  CHAT_BOT_MESSAGE_AUTHOR_VISITOR("CHAT_BOT_MESSAGE_AUTHOR_VISITOR");
+  CHAT_BOT_MESSAGE_AUTHOR_VISITOR("CHAT_BOT_MESSAGE_AUTHOR_VISITOR"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -56,7 +58,7 @@ public enum ChatBotMessageAuthor {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<ChatBotMessageAuthor> {

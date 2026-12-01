@@ -39,7 +39,9 @@ public enum MediaType {
   
   TYPE_FOOTER_LOGO("TYPE_FOOTER_LOGO"),
   
-  TYPE_OPEN_MEDIA("TYPE_OPEN_MEDIA");
+  TYPE_OPEN_MEDIA("TYPE_OPEN_MEDIA"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -62,7 +64,7 @@ public enum MediaType {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<MediaType> {

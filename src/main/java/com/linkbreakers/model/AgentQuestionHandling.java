@@ -37,7 +37,9 @@ public enum AgentQuestionHandling {
   
   AGENT_QUESTION_HANDLING_COLLECT_ONLY("AGENT_QUESTION_HANDLING_COLLECT_ONLY"),
   
-  AGENT_QUESTION_HANDLING_FREE_CONVERSATION("AGENT_QUESTION_HANDLING_FREE_CONVERSATION");
+  AGENT_QUESTION_HANDLING_FREE_CONVERSATION("AGENT_QUESTION_HANDLING_FREE_CONVERSATION"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -60,7 +62,7 @@ public enum AgentQuestionHandling {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<AgentQuestionHandling> {

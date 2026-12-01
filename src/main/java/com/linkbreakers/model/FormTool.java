@@ -39,7 +39,9 @@ public enum FormTool {
   
   FORM_TOOL_PAPERFORM("FORM_TOOL_PAPERFORM"),
   
-  FORM_TOOL_GOOGLE_FORMS("FORM_TOOL_GOOGLE_FORMS");
+  FORM_TOOL_GOOGLE_FORMS("FORM_TOOL_GOOGLE_FORMS"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -62,7 +64,7 @@ public enum FormTool {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<FormTool> {

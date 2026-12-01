@@ -33,7 +33,9 @@ public enum PageThemeChoiceLayout {
   
   PAGE_THEME_CHOICE_LAYOUT_AUTO("PAGE_THEME_CHOICE_LAYOUT_AUTO"),
   
-  PAGE_THEME_CHOICE_LAYOUT_ROWS("PAGE_THEME_CHOICE_LAYOUT_ROWS");
+  PAGE_THEME_CHOICE_LAYOUT_ROWS("PAGE_THEME_CHOICE_LAYOUT_ROWS"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -56,7 +58,7 @@ public enum PageThemeChoiceLayout {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<PageThemeChoiceLayout> {

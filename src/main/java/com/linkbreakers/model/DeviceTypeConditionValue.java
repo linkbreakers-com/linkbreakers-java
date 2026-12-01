@@ -37,7 +37,9 @@ public enum DeviceTypeConditionValue {
   
   DEVICE_TYPE_CONDITION_VALUE_TABLET("DEVICE_TYPE_CONDITION_VALUE_TABLET"),
   
-  DEVICE_TYPE_CONDITION_VALUE_UNKNOWN("DEVICE_TYPE_CONDITION_VALUE_UNKNOWN");
+  DEVICE_TYPE_CONDITION_VALUE_UNKNOWN("DEVICE_TYPE_CONDITION_VALUE_UNKNOWN"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -60,7 +62,7 @@ public enum DeviceTypeConditionValue {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<DeviceTypeConditionValue> {

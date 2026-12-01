@@ -33,7 +33,9 @@ public enum BulkEditStatus {
   
   BULK_EDIT_STATUS_SUCCEEDED("BULK_EDIT_STATUS_SUCCEEDED"),
   
-  BULK_EDIT_STATUS_FAILED("BULK_EDIT_STATUS_FAILED");
+  BULK_EDIT_STATUS_FAILED("BULK_EDIT_STATUS_FAILED"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -56,7 +58,7 @@ public enum BulkEditStatus {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<BulkEditStatus> {

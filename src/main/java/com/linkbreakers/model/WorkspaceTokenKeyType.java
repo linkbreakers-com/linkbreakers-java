@@ -33,7 +33,9 @@ public enum WorkspaceTokenKeyType {
   
   WORKSPACE_TOKEN_KEY_TYPE_SECRET("WORKSPACE_TOKEN_KEY_TYPE_SECRET"),
   
-  WORKSPACE_TOKEN_KEY_TYPE_PUBLISHABLE("WORKSPACE_TOKEN_KEY_TYPE_PUBLISHABLE");
+  WORKSPACE_TOKEN_KEY_TYPE_PUBLISHABLE("WORKSPACE_TOKEN_KEY_TYPE_PUBLISHABLE"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -56,7 +58,7 @@ public enum WorkspaceTokenKeyType {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<WorkspaceTokenKeyType> {

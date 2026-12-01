@@ -31,7 +31,9 @@ public enum LinkJobType {
   
   LINK_JOB_TYPE_UNSPECIFIED("LINK_JOB_TYPE_UNSPECIFIED"),
   
-  LINK_JOB_TYPE_BULK_CREATE("LINK_JOB_TYPE_BULK_CREATE");
+  LINK_JOB_TYPE_BULK_CREATE("LINK_JOB_TYPE_BULK_CREATE"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -54,7 +56,7 @@ public enum LinkJobType {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<LinkJobType> {

@@ -35,7 +35,9 @@ public enum ReviewRewardStatus {
   
   REVIEW_REWARD_STATUS_APPROVED("REVIEW_REWARD_STATUS_APPROVED"),
   
-  REVIEW_REWARD_STATUS_DISREGARDED("REVIEW_REWARD_STATUS_DISREGARDED");
+  REVIEW_REWARD_STATUS_DISREGARDED("REVIEW_REWARD_STATUS_DISREGARDED"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -58,7 +60,7 @@ public enum ReviewRewardStatus {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<ReviewRewardStatus> {

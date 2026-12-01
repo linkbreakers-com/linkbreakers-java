@@ -35,7 +35,9 @@ public enum AgentKnowledgeItemKind {
   
   AGENT_KNOWLEDGE_ITEM_KIND_WEB_PAGE("AGENT_KNOWLEDGE_ITEM_KIND_WEB_PAGE"),
   
-  AGENT_KNOWLEDGE_ITEM_KIND_MEDIA("AGENT_KNOWLEDGE_ITEM_KIND_MEDIA");
+  AGENT_KNOWLEDGE_ITEM_KIND_MEDIA("AGENT_KNOWLEDGE_ITEM_KIND_MEDIA"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -58,7 +60,7 @@ public enum AgentKnowledgeItemKind {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<AgentKnowledgeItemKind> {

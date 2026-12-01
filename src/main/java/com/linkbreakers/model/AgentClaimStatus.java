@@ -35,7 +35,9 @@ public enum AgentClaimStatus {
   
   AGENT_CLAIM_STATUS_CLAIMED("AGENT_CLAIM_STATUS_CLAIMED"),
   
-  AGENT_CLAIM_STATUS_EXPIRED("AGENT_CLAIM_STATUS_EXPIRED");
+  AGENT_CLAIM_STATUS_EXPIRED("AGENT_CLAIM_STATUS_EXPIRED"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -58,7 +60,7 @@ public enum AgentClaimStatus {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<AgentClaimStatus> {

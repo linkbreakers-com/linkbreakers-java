@@ -33,7 +33,9 @@ public enum ValidationInstructionsCustomDomainResponseValidationType {
   
   TYPE_TXT("TYPE_TXT"),
   
-  TYPE_CNAME("TYPE_CNAME");
+  TYPE_CNAME("TYPE_CNAME"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -56,7 +58,7 @@ public enum ValidationInstructionsCustomDomainResponseValidationType {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<ValidationInstructionsCustomDomainResponseValidationType> {

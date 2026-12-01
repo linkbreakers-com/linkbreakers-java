@@ -35,7 +35,9 @@ public enum SlackIntegrationStatus {
   
   SLACK_INTEGRATION_STATUS_PAUSED("SLACK_INTEGRATION_STATUS_PAUSED"),
   
-  SLACK_INTEGRATION_STATUS_DISCONNECTED("SLACK_INTEGRATION_STATUS_DISCONNECTED");
+  SLACK_INTEGRATION_STATUS_DISCONNECTED("SLACK_INTEGRATION_STATUS_DISCONNECTED"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -58,7 +60,7 @@ public enum SlackIntegrationStatus {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<SlackIntegrationStatus> {

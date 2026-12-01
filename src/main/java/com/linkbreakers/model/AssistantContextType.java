@@ -43,7 +43,9 @@ public enum AssistantContextType {
   
   ASSISTANT_CONTEXT_TYPE_LINK_ANALYTICS("ASSISTANT_CONTEXT_TYPE_LINK_ANALYTICS"),
   
-  ASSISTANT_CONTEXT_TYPE_WORKSPACE("ASSISTANT_CONTEXT_TYPE_WORKSPACE");
+  ASSISTANT_CONTEXT_TYPE_WORKSPACE("ASSISTANT_CONTEXT_TYPE_WORKSPACE"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -66,7 +68,7 @@ public enum AssistantContextType {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<AssistantContextType> {

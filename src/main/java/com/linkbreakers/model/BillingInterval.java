@@ -35,7 +35,9 @@ public enum BillingInterval {
   
   BILLING_INTERVAL_YEAR("BILLING_INTERVAL_YEAR"),
   
-  BILLING_INTERVAL_ONE_TIME("BILLING_INTERVAL_ONE_TIME");
+  BILLING_INTERVAL_ONE_TIME("BILLING_INTERVAL_ONE_TIME"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -58,7 +60,7 @@ public enum BillingInterval {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<BillingInterval> {

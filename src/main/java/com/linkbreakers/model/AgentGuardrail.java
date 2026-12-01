@@ -41,7 +41,9 @@ public enum AgentGuardrail {
   
   AGENT_GUARDRAIL_NO_PROFESSIONAL_ADVICE("AGENT_GUARDRAIL_NO_PROFESSIONAL_ADVICE"),
   
-  AGENT_GUARDRAIL_DECLINE_OFFENSIVE("AGENT_GUARDRAIL_DECLINE_OFFENSIVE");
+  AGENT_GUARDRAIL_DECLINE_OFFENSIVE("AGENT_GUARDRAIL_DECLINE_OFFENSIVE"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -64,7 +66,7 @@ public enum AgentGuardrail {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<AgentGuardrail> {

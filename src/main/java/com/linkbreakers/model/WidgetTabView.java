@@ -33,7 +33,9 @@ public enum WidgetTabView {
   
   WIDGET_TAB_VIEW_CHART("WIDGET_TAB_VIEW_CHART"),
   
-  WIDGET_TAB_VIEW_MAP("WIDGET_TAB_VIEW_MAP");
+  WIDGET_TAB_VIEW_MAP("WIDGET_TAB_VIEW_MAP"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -56,7 +58,7 @@ public enum WidgetTabView {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<WidgetTabView> {

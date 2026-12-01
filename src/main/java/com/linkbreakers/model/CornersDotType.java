@@ -41,7 +41,9 @@ public enum CornersDotType {
   
   CORNERS_DOT_TYPE_TEARDROP("CORNERS_DOT_TYPE_TEARDROP"),
   
-  CORNERS_DOT_TYPE_STAR("CORNERS_DOT_TYPE_STAR");
+  CORNERS_DOT_TYPE_STAR("CORNERS_DOT_TYPE_STAR"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -64,7 +66,7 @@ public enum CornersDotType {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<CornersDotType> {

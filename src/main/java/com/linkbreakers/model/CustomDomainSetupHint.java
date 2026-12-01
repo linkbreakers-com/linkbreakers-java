@@ -37,7 +37,9 @@ public enum CustomDomainSetupHint {
   
   CUSTOM_DOMAIN_SETUP_HINT_NAMESERVERS_NOT_FOUND("CUSTOM_DOMAIN_SETUP_HINT_NAMESERVERS_NOT_FOUND"),
   
-  CUSTOM_DOMAIN_SETUP_HINT_GOOGLE_DOMAINS_MOVED("CUSTOM_DOMAIN_SETUP_HINT_GOOGLE_DOMAINS_MOVED");
+  CUSTOM_DOMAIN_SETUP_HINT_GOOGLE_DOMAINS_MOVED("CUSTOM_DOMAIN_SETUP_HINT_GOOGLE_DOMAINS_MOVED"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -60,7 +62,7 @@ public enum CustomDomainSetupHint {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<CustomDomainSetupHint> {

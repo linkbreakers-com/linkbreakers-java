@@ -43,7 +43,9 @@ public enum SocketErrorCode {
   
   SOCKET_ERROR_CODE_INTERNAL_ERROR("SOCKET_ERROR_CODE_INTERNAL_ERROR"),
   
-  SOCKET_ERROR_CODE_FORBIDDEN("SOCKET_ERROR_CODE_FORBIDDEN");
+  SOCKET_ERROR_CODE_FORBIDDEN("SOCKET_ERROR_CODE_FORBIDDEN"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -66,7 +68,7 @@ public enum SocketErrorCode {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<SocketErrorCode> {

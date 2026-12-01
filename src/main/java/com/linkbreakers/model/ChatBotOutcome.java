@@ -39,7 +39,9 @@ public enum ChatBotOutcome {
   
   CHAT_BOT_OUTCOME_SKIPPED("CHAT_BOT_OUTCOME_SKIPPED"),
   
-  CHAT_BOT_OUTCOME_UNAVAILABLE("CHAT_BOT_OUTCOME_UNAVAILABLE");
+  CHAT_BOT_OUTCOME_UNAVAILABLE("CHAT_BOT_OUTCOME_UNAVAILABLE"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -62,7 +64,7 @@ public enum ChatBotOutcome {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<ChatBotOutcome> {

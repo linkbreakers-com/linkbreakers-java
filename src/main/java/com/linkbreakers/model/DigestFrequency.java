@@ -35,7 +35,9 @@ public enum DigestFrequency {
   
   DIGEST_FREQUENCY_WEEKLY("DIGEST_FREQUENCY_WEEKLY"),
   
-  DIGEST_FREQUENCY_MONTHLY("DIGEST_FREQUENCY_MONTHLY");
+  DIGEST_FREQUENCY_MONTHLY("DIGEST_FREQUENCY_MONTHLY"),
+  
+  UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
 
@@ -58,7 +60,7 @@ public enum DigestFrequency {
         return b;
       }
     }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    return UNKNOWN_DEFAULT_OPEN_API;
   }
 
   public static class Adapter extends TypeAdapter<DigestFrequency> {
