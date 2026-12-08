@@ -556,6 +556,11 @@ src/main/java/com/linkbreakers/model/ReviewRewardStatus.java
 src/main/java/com/linkbreakers/model/Role.java
 src/main/java/com/linkbreakers/model/Shape.java
 src/main/java/com/linkbreakers/model/SharedLocation.java
+src/main/java/com/linkbreakers/model/ShortenTextRequest.java
+src/main/java/com/linkbreakers/model/ShortenTextResponse.java
+src/main/java/com/linkbreakers/model/ShortenTextSkipReason.java
+src/main/java/com/linkbreakers/model/ShortenTextSkippedUrl.java
+src/main/java/com/linkbreakers/model/ShortenedTextLink.java
 src/main/java/com/linkbreakers/model/SlackChannel.java
 src/main/java/com/linkbreakers/model/SlackIntegration.java
 src/main/java/com/linkbreakers/model/SlackIntegrationStatus.java
