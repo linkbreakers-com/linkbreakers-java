@@ -35,6 +35,20 @@ dependencies {
 }
 ```
 
+## Get an API token
+
+No account? One command creates a workspace and its API token, with nothing to install:
+
+```bash
+npx -y linkbreakers-cli signup --email you@example.com
+```
+
+The email receives a link and a 6-digit code to claim the workspace; an unclaimed workspace is deleted with everything in it 24 hours after signup. The CLI saves the token in its config file: `npx -y linkbreakers-cli auth status` prints that file's path (`config_path`), and its `token` field is the token this SDK takes.
+
+Have an account? Create a token at https://app.linkbreakers.com/workspace/dashboard/api-tokens.
+
+The free plan includes 5 links a month. Each link has a QR code: a scan adds `lbsrc=qrcode` to the destination and a direct click does not, so your own analytics can tell scans from clicks.
+
 ## Usage
 
 ```java
@@ -79,7 +93,7 @@ public class Example {
 
 Each API is a class in `com.linkbreakers.api` (`LinksApi`, `VisitorsApi`, ...), and each operation is a method named after the API's operation ID (`linksServiceCreate`, `linksServiceList`, `visitorsServiceIdentify`, ...). Path parameters, query parameters and the request body are positional arguments, with `null` for optional ones. Models live in `com.linkbreakers.model` and have fluent setters.
 
-Get your workspace API token from the [Linkbreakers dashboard](https://app.linkbreakers.com/settings/api).
+Get your workspace API token from the [Linkbreakers dashboard](https://app.linkbreakers.com/workspace/dashboard/api-tokens).
 
 **Whole projects** live in [linkbreakers-com/examples](https://github.com/linkbreakers-com/examples), each a small directory you can run as is. In Java: [QR code scans to Slack in real time](https://github.com/linkbreakers-com/examples/tree/main/qr-code-scans-to-slack-webhook-java), which creates a QR code and a webhook with this SDK, then runs a small server that verifies each signed delivery and posts the scan to a Slack channel.
 
