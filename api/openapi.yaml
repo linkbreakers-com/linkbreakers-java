@@ -48,7 +48,7 @@ info:
 
     Send a `Linkbreakers-Client` request header saying which client made the call: `<client>/<version> (<details>)`, for example `my-integration/1.2.0 (python 3.12; linux)`. The official SDKs, the CLI and the MCP bridge set it for you, as `sdk-python/2.3.1 (python 3.12.4; linux)` or `cli/1.4.0 (darwin arm64)`. It is optional and changes nothing about how a request is handled; it tells us which clients and versions are in use, so we know what can be retired and what to fix first. Keep the details short and free of personal data. Browsers may send it too: it is allowed by CORS.
   title: Linkbreakers API
-  version: 1.207.0
+  version: 1.208.0
   x-api-versioning:
     compatibility: additive changes only within a version
     currentVersion: v1
@@ -8071,6 +8071,8 @@ paths:
         A free workspace with no verified address is paused 7 days after sign-up: its calls answer `WORKSPACE_UNVERIFIED` until a member opens the link in that email. Verifying one member's address, usually the owner's, lifts the pause for the whole workspace. This operation keeps working while the workspace is paused.
 
         The address must belong to a member of the workspace. One email per address per minute, and 5 per day.
+
+        A member who cannot receive mail at their own address (a typo, a mailbox that no longer exists) passes it as `email` and the right one as `newEmail`: their sign-in email becomes `newEmail`, still unverified, and the verification email goes there. This works only while their address is unverified, at most 3 times a day, and only for the signed-in member: a workspace API token cannot do it.
 
         Requires the `members:write` scope.
       operationId: MembersService_RequestEmailVerification
@@ -32238,6 +32240,7 @@ components:
     RequestEmailVerificationRequest:
       description: Which member of the workspace gets the verification email again.
       example:
+        newEmail: you@example.org
         email: you@example.com
       properties:
         email:
@@ -32248,6 +32251,17 @@ components:
             member's own address is returned by GET /v1/member. Opening the link in
             the email verifies that address and, with it, the workspace.
           example: you@example.com
+          type: string
+        newEmail:
+          description: |-
+            Optional. The address to verify instead of `email`, when `email` is the
+            signed-in member's own address and they cannot receive mail there (a typo,
+            a mailbox that no longer exists). The member's sign-in email becomes this
+            address, still unverified, and the verification email goes to it. Only the
+            signed-in member can do this, not a workspace API token, at most 3 times a
+            day. Refused once their address is verified, and for an address another
+            account holds.
+          example: you@example.org
           type: string
     RequestWorkspaceEnrollmentRequest:
       properties:
